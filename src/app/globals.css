@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #ffffff;
+  --bg-band-warm: #f3eee8;
+  --bg-card-subtle: #f9f8f6;
+  --bg-corporate-dark: #093628;
+
+  --brand-primary: #093628;
+  --brand-primary-hover: #0e4d39;
+  --brand-gold: #d4a437;
+  --brand-gold-soft: #f4d573;
+
+  --text-primary: #111111;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e7eb;
+
+  --accent-centra: #00d2e8;
+  --accent-centra-text: #007b8a;
+  --accent-centra-tint: #e6fafc;
+
+  --accent-ferro: #f5007a;
+  --accent-ferro-text: #b8005c;
+  --accent-ferro-tint: #fff0f7;
+
+  --accent-grow: #fdb913;
+  --accent-grow-text: #946800;
+  --accent-grow-tint: #fffbeb;
+
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-gold: var(--brand-gold);
+  --color-band-warm: var(--bg-band-warm);
+  --color-card-subtle: var(--bg-card-subtle);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale-base {
+  opacity: 0;
+  transform: scale(1.08);
+  transition:
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-scale-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base,
+  .reveal-scale-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
