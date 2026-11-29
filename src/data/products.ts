@@ -25,6 +25,33 @@ export interface ProductBenefit {
   iconKey: BenefitIconKey;
 }
 
+export interface CustomerHighlight {
+  title: string;
+  text: string;
+  iconKey: BenefitIconKey;
+}
+
+export interface KeyIngredient {
+  name: string;
+  /** Only shown when stated in the verified product sheet. */
+  amount?: string;
+  text: string;
+}
+
+/**
+ * Plain-language content for the product page. Every statement is a
+ * rewording of verified facts elsewhere in this record — no new claims.
+ */
+export interface CustomerContent {
+  /** One-line summary shown under the product name. */
+  promise: string;
+  /** Two short sentences for the hero. */
+  summary: string;
+  madeFor: string;
+  highlights: readonly CustomerHighlight[];
+  keyIngredients: readonly KeyIngredient[];
+}
+
 export interface Product {
   slug: ProductSlug;
   name: string;
@@ -51,7 +78,10 @@ export interface Product {
   fullIngredients: readonly string[];
   tags: readonly string[];
   manufacturingOrigin?: string;
+  customer: CustomerContent;
+  /** Internal status note — not shown to customers. */
   artworkNote?: string;
+  /** Internal status note — not shown to customers. */
   terminologyNote?: string;
 }
 
@@ -73,6 +103,41 @@ export const PRODUCTS: readonly [Product, Product, Product] = [
     packagingFormat: "100 mL amber glass bottle with black ribbed cap in outer carton",
     imagePath: "/images/products/centra-genesis-kids.jpg",
     cutoutPath: "/images/products/centra-genesis-kids-cutout.png",
+    customer: {
+      promise: "Antioxidant support in a cola-flavoured syrup",
+      summary:
+        "A cola-flavoured syrup for children that combines Coenzyme Q10 with natural Vitamin E. Vitamin E helps protect cells from oxidative stress.",
+      madeFor: "Children",
+      highlights: [
+        {
+          title: "Helps protect cells",
+          text: "Vitamin E helps protect cells from oxidative stress.",
+          iconKey: "shield",
+        },
+        {
+          title: "Coenzyme Q10",
+          text: "Coenzyme Q10 is found naturally in the body's cells.",
+          iconKey: "cell",
+        },
+        {
+          title: "Easy to take",
+          text: "A cola-flavoured syrup kids enjoy.",
+          iconKey: "droplets",
+        },
+      ],
+      keyIngredients: [
+        {
+          name: "Coenzyme Q10",
+          amount: "100 mg",
+          text: "The main ingredient, in a water-soluble form.",
+        },
+        {
+          name: "Vitamin E",
+          amount: "10 mg",
+          text: "Natural Vitamin E that helps protect cells from oxidative stress.",
+        },
+      ],
+    },
     imageAlt:
       "Centra Genesis Kids 100 mL carton and amber glass oral syrup bottle",
     accentHex: "#00D2E8",
@@ -158,6 +223,51 @@ export const PRODUCTS: readonly [Product, Product, Product] = [
     packagingFormat: "100 mL amber glass bottle with black ribbed cap in outer carton",
     imagePath: "/images/products/ferro-genesis-kids.jpg",
     cutoutPath: "/images/products/ferro-genesis-kids-cutout.png",
+    customer: {
+      promise: "Iron support for blood health, energy & immunity",
+      summary:
+        "A cola-flavoured iron syrup for children, with Vitamin C, Vitamin B12 and Folate. Its iron is designed for a milder metallic taste.",
+      madeFor: "Children",
+      highlights: [
+        {
+          title: "Healthy blood",
+          text: "Iron, B12 and Folate support normal red blood cell formation.",
+          iconKey: "heart",
+        },
+        {
+          title: "Less tiredness",
+          text: "Helps reduce tiredness and fatigue.",
+          iconKey: "zap",
+        },
+        {
+          title: "Immune system",
+          text: "Supports the normal function of the immune system.",
+          iconKey: "shield",
+        },
+        {
+          title: "Milder taste",
+          text: "Microencapsulated iron designed for a milder metallic taste.",
+          iconKey: "droplets",
+        },
+      ],
+      keyIngredients: [
+        {
+          name: "Iron",
+          amount: "10.77 mg",
+          text: "A microencapsulated iron designed for a milder metallic taste.",
+        },
+        {
+          name: "Vitamin C",
+          amount: "25 mg",
+          text: "Supports normal iron absorption.",
+        },
+        {
+          name: "Vitamin B12 & Folate",
+          amount: "1.25 µg · 200 µg",
+          text: "Support normal blood formation.",
+        },
+      ],
+    },
     imageAlt:
       "Ferro Genesis Kids 100 mL carton and amber glass oral syrup bottle",
     accentHex: "#F5007A",
@@ -264,6 +374,53 @@ export const PRODUCTS: readonly [Product, Product, Product] = [
     packagingFormat: "100 mL amber glass bottle with black ribbed cap in outer carton",
     imagePath: "/images/products/grow-genesis-kids.jpg",
     cutoutPath: "/images/products/grow-genesis-kids-cutout.png",
+    customer: {
+      promise: "Support for healthy growth & development",
+      summary:
+        "A cola-flavoured syrup for children that combines L-Lysine with Zinc, Vitamin D, Omega-3 and B vitamins.",
+      madeFor: "Children",
+      highlights: [
+        {
+          title: "Growing bones",
+          text: "Vitamin D supports normal bone growth in children.",
+          iconKey: "ruler",
+        },
+        {
+          title: "Thinking & learning",
+          text: "Zinc supports normal cognitive function.",
+          iconKey: "brain",
+        },
+        {
+          title: "Immune system",
+          text: "Zinc and Vitamin D support normal immune function.",
+          iconKey: "shield",
+        },
+        {
+          title: "Easy to take",
+          text: "A cola-flavoured syrup kids enjoy.",
+          iconKey: "droplets",
+        },
+      ],
+      keyIngredients: [
+        {
+          name: "L-Lysine",
+          amount: "500 mg",
+          text: "An essential amino acid and the main ingredient.",
+        },
+        {
+          name: "Zinc",
+          text: "Supports normal cognitive and immune function.",
+        },
+        {
+          name: "Vitamin D3",
+          text: "Supports normal bone growth and immune function.",
+        },
+        {
+          name: "Omega-3",
+          text: "Part of the everyday nutritional support blend.",
+        },
+      ],
+    },
     imageAlt:
       "Grow Genesis Kids 100 mL carton and amber glass oral syrup bottle",
     accentHex: "#FDB913",

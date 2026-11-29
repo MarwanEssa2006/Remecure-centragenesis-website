@@ -92,3 +92,14 @@ Scroll-driven effects are wrapped in `@supports (animation-timeline: view())`; o
 - `/products/[slug]` sets `export const instant = false` (all slugs are prerendered; resolves the Next 16 "URL data during prerendering" dev error).
 - `next/image` `priority` (deprecated in Next 16) replaced by `loading="eager"`.
 - Retail-channel and social links from the reference are intentionally omitted until real URLs are provided.
+
+---
+
+## Customer-first product pages (2026-11-29)
+
+`/products/[slug]` now reads: **Hero** (packshot, name, one-line promise, two-sentence summary, "Made for", quick facts) → **Highlights** (3–4 cards) → **Key ingredients** (amounts only where the sheet states them) → **Product details** (at-a-glance facts; full ingredient list and every active amount in collapsed `<details>`) → disclaimer → other products.
+
+- Plain-language copy lives in `product.customer` (`src/data/products.ts`); each line rewords a verified fact already in the record — no new claims, amounts, ages or doses.
+- Removed from display: SEO tag chips, long ingredient notes, brand/chemical terms in the main copy (kept in the collapsed details), and the internal `artworkNote` / `terminologyNote` status notes (still in data and `PENDING_CONFIRMATIONS.md`).
+- Directions for use, serving size and age range are intentionally absent — not documented in any source (see `PENDING_CONFIRMATIONS.md` §6).
+- Replaced `BenefitCards` / `SpecificationsTable` with `ProductHighlights`, `KeyIngredients`, `ProductDetails`.

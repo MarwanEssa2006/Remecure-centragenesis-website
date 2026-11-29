@@ -60,7 +60,7 @@ export function CrossProductNav({
                     {item.name}
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                    {item.subtitle}
+                    {item.customer.promise}
                   </p>
                   <div className="mt-4 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-ink sm:justify-start">
                     <span>Explore Formulation</span>

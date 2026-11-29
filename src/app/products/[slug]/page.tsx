@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BenefitCards } from "@/components/product/BenefitCards";
 import { CrossProductNav } from "@/components/product/CrossProductNav";
 import { DisclaimerBox } from "@/components/product/DisclaimerBox";
+import { KeyIngredients } from "@/components/product/KeyIngredients";
+import { ProductDetails } from "@/components/product/ProductDetails";
 import { ProductHero } from "@/components/product/ProductHero";
-import { SpecificationsTable } from "@/components/product/SpecificationsTable";
+import { ProductHighlights } from "@/components/product/ProductHighlights";
 import { BRAND } from "@/data/brand";
 import {
   PRODUCTS,
@@ -36,15 +37,19 @@ export async function generateMetadata({
 
   return {
     title: product.name,
-    description: `${product.name} — ${product.subtitle}. ${product.description}`,
+    description: `${product.name} — ${product.customer.promise}. ${product.customer.summary}`,
     openGraph: {
       title: `${product.name} | ${BRAND.name}`,
-      description: product.description,
+      description: product.customer.summary,
       type: "website",
     },
   };
 }
 
+/**
+ * Customer-first product page: essentials → highlights → key ingredients →
+ * at-a-glance details (full lists collapsed) → disclaimer → other products.
+ */
 export default async function ProductDetailPage({
   params,
 }: {
@@ -62,8 +67,9 @@ export default async function ProductDetailPage({
   return (
     <>
       <ProductHero product={product} />
-      <BenefitCards product={product} />
-      <SpecificationsTable product={product} />
+      <ProductHighlights product={product} />
+      <KeyIngredients product={product} />
+      <ProductDetails product={product} />
       <DisclaimerBox />
       <CrossProductNav relatedProducts={relatedProducts} />
     </>
