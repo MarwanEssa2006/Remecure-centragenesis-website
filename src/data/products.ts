@@ -72,6 +72,7 @@ export const PRODUCTS: readonly [Product, Product, Product] = [
     flavour: "Natural Cola Flavour",
     packagingFormat: "100 mL amber glass bottle with black ribbed cap in outer carton",
     imagePath: "/images/products/centra-genesis-kids.jpg",
+    cutoutPath: "/images/products/centra-genesis-kids-cutout.png",
     imageAlt:
       "Centra Genesis Kids 100 mL carton and amber glass oral syrup bottle",
     accentHex: "#00D2E8",
