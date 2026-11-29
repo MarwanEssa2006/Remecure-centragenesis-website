@@ -1,77 +1,79 @@
 import Image from "next/image";
-import { BRAND } from "@/data/brand";
+import { Reveal } from "@/components/ui/Reveal";
+import { StudioBackdrop } from "@/components/ui/StudioBackdrop";
+import { PRODUCTS } from "@/data/products";
 
-/** Full-bleed sunlit architectural hero matching Screenshot 1 proportions and frosted overlay card. */
+const [, ferro, grow] = PRODUCTS;
+
+/**
+ * Full-bleed studio hero: a painted sky/stone scene with packshots on pedestals,
+ * a slow vertical parallax (view timeline) and a centred frosted card that fades in.
+ */
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[520px] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#EFE8DF] via-[#E9F1F8] to-[#CBE3FA] px-5 py-20 sm:min-h-[560px] lg:min-h-[600px]">
-      {/* Subtle architectural arch and warm sunlit stone pedestals matching Screenshot 1 */}
-      <div
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="absolute -left-24 top-0 h-full w-1/2 bg-gradient-to-r from-[#E6DDD1]/80 via-[#EFE9E1]/50 to-transparent" />
-        <div className="absolute left-[14%] top-8 hidden h-[86%] w-[240px] rounded-t-full border-[18px] border-[#EAE1D6]/70 bg-gradient-to-b from-[#9ED2FB]/35 to-[#DDF0FD]/20 lg:block" />
-        <div className="absolute bottom-0 left-0 h-32 w-[38%] bg-gradient-to-t from-[#E5DBD0] to-[#F7F3EE]/85" />
-        <div className="absolute bottom-0 right-0 h-36 w-[36%] bg-gradient-to-t from-[#E5DBD0] to-[#F7F3EE]/85" />
-      </div>
+    <section
+      aria-labelledby="hero-title"
+      className="sd-section relative h-[clamp(640px,105vw,1071px)] w-full overflow-clip"
+    >
+      {/* Parallax layer — oversized so the ±11% travel never exposes an edge */}
+      <div className="sd-parallax-y absolute inset-x-0 -top-[13%] -bottom-[13%]">
+        <StudioBackdrop variant="sky" />
 
-      {/* Left pedestal verified packshot (Ferro Genesis Kids) */}
-      <div
-        className="pointer-events-none absolute bottom-4 left-[4%] hidden w-[210px] sm:block md:w-[240px] lg:left-[8%] lg:w-[280px]"
-        aria-hidden="true"
-      >
-        <div className="relative aspect-[6/5] w-full">
+        <div className="absolute bottom-[25%] left-[3%] aspect-[701/756] w-[34%] max-w-[380px] sm:left-[6%]">
           <Image
-            src="/images/products/ferro-genesis-kids.jpg"
+            src={ferro.cutoutPath!}
             alt=""
             fill
-            sizes="280px"
-            className="object-contain mix-blend-multiply"
-            priority
+            sizes="(max-width: 768px) 34vw, 380px"
+            className="object-contain drop-shadow-[0_24px_30px_rgba(80,50,20,0.28)]"
+            loading="eager"
           />
         </div>
-      </div>
-
-      {/* Right pedestal verified packshot (Grow Genesis Kids) */}
-      <div
-        className="pointer-events-none absolute bottom-4 right-[4%] hidden w-[210px] sm:block md:w-[240px] lg:right-[8%] lg:w-[280px]"
-        aria-hidden="true"
-      >
-        <div className="relative aspect-[6/5] w-full">
+        <div className="absolute bottom-[34%] right-[3%] aspect-[701/756] w-[32%] max-w-[360px] sm:right-[6%]">
           <Image
-            src="/images/products/grow-genesis-kids.jpg"
+            src={grow.cutoutPath!}
             alt=""
             fill
-            sizes="280px"
-            className="object-contain mix-blend-multiply"
-            priority
+            sizes="(max-width: 768px) 32vw, 360px"
+            className="object-contain drop-shadow-[0_24px_30px_rgba(80,50,20,0.28)]"
+            loading="eager"
           />
         </div>
+
+        {/* Floating cola-bubble accents */}
+        <span className="float-drift absolute left-[38%] top-[24%] h-5 w-5 rounded-full bg-[#F5007A] shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.25)] sm:h-7 sm:w-7" />
+        <span
+          className="float-drift absolute left-[44%] top-[16%] h-4 w-4 rounded-full bg-brand-gold shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.2)] sm:h-6 sm:w-6"
+          style={{ animationDelay: "-2s" }}
+        />
+        <span
+          className="float-drift absolute right-[30%] top-[40%] h-3 w-3 rounded-full bg-[#00D2E8] shadow-[inset_-2px_-2px_4px_rgba(0,0,0,0.2)] sm:h-5 sm:w-5"
+          style={{ animationDelay: "-4s" }}
+        />
       </div>
 
-      {/* Dead-center frosted glass card matching Screenshot 1 */}
-      <div className="relative z-10 w-full max-w-[500px] rounded-[8px] border border-white/55 bg-white/60 px-7 py-11 text-center backdrop-blur-2xl sm:px-12 sm:py-14">
-        <h1 className="font-display text-[30px] font-medium uppercase leading-[1.08] tracking-[0.01em] text-black sm:text-[42px]">
-          {BRAND.name}
-          <br />
-          KIDS ORAL SYRUP
-          <br />
-          COLLECTION.
-        </h1>
+      <div className="relative z-10 flex justify-center px-4 pt-[clamp(56px,15vw,157px)]">
+        <Reveal
+          variant="fade"
+          immediate
+          durationMs={1200}
+          className="glass-panel w-full max-w-[660px] px-5 py-10 text-center sm:px-10 sm:py-[64px]"
+        >
+          <h1 id="hero-title" className="display-hero mx-auto max-w-[622px]">
+            The CENTRAGENESIS Kids collection.
+          </h1>
 
-        <p className="mt-4 text-[13px] font-normal uppercase tracking-[0.04em] text-[#111111] sm:text-[14px]">
-          HEALTHY KIDS, BRIGHTER TOMORROWS.
-        </p>
+          <p className="mt-6 text-[clamp(13px,1.95vw,20px)] uppercase leading-[1.3]">
+            Healthy kids, brighter tomorrows.
+          </p>
 
-        <div className="mt-8 space-y-0.5 text-[11.5px] leading-relaxed sm:text-[12px]">
-          <p className="font-semibold text-[#111111]">
-            Three targeted 100 mL cola-flavoured oral syrups.
+          <p className="lede mx-auto mt-[clamp(28px,4.4vw,45px)] max-w-[589px]">
+            Three targeted 100 mL oral syrups for children.
           </p>
-          <p className="font-normal text-[#222222]">
-            Formulated for daily children&apos;s nutritional support.
+          <p className="lede-secondary mx-auto mt-1 max-w-[589px]">
+            Antioxidant, iron and growth support — in one natural cola flavour.
           </p>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

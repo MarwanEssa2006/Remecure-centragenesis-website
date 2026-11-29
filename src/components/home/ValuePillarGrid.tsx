@@ -2,68 +2,75 @@ import { Droplets, FlaskConical, Layers, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { BRAND, VALUE_PILLARS, type ValuePillar } from "@/data/brand";
 
-function PillarIcon({ iconKey }: { iconKey: ValuePillar["iconKey"] }) {
-  const props = {
-    className: "h-10 w-10 stroke-[1.6] text-[#093628]",
-    "aria-hidden": true as const,
-  };
-  switch (iconKey) {
-    case "flask":
-      return <FlaskConical {...props} />;
-    case "sparkles":
-      return <Sparkles {...props} />;
-    case "droplets":
-      return <Droplets {...props} />;
-    case "layers":
-      return <Layers {...props} />;
-  }
+const ICONS = {
+  flask: FlaskConical,
+  sparkles: Sparkles,
+  droplets: Droplets,
+  layers: Layers,
+} as const satisfies Record<ValuePillar["iconKey"], unknown>;
+
+/** Glossy pearlescent orb with a gold glyph, standing in for the reference's 3D icons. */
+function PearlOrb({ iconKey }: { iconKey: ValuePillar["iconKey"] }) {
+  const Icon = ICONS[iconKey];
+  return (
+    <div
+      className="relative mx-auto flex aspect-square w-[min(160px,70%)] items-center justify-center rounded-full"
+      style={{
+        background:
+          "radial-gradient(circle at 30% 24%, #ffffff 0%, #fbf7f1 26%, #f1e8dc 58%, #e2d4c1 86%, #d8c7b0 100%)",
+        boxShadow:
+          "inset -10px -14px 26px rgba(170,140,100,0.28), inset 10px 12px 22px rgba(255,255,255,0.95), 0 22px 36px -20px rgba(9,54,40,0.35)",
+      }}
+      aria-hidden="true"
+    >
+      <span className="absolute left-[20%] top-[14%] h-[18%] w-[28%] -rotate-[28deg] rounded-full bg-white/90 blur-[3px]" />
+      <span className="absolute right-[16%] top-[18%] h-[9%] w-[9%] rounded-full bg-brand-gold shadow-[0_0_10px_rgba(212,164,55,0.7)]" />
+      <Icon
+        className="h-[42%] w-[42%] text-brand-primary drop-shadow-[0_3px_4px_rgba(212,164,55,0.45)]"
+        strokeWidth={1.6}
+      />
+    </div>
+  );
 }
 
-/** 4-column standalone pearl orbs above soft off-white cards matching Screenshot 6 and Video 00:04. */
+/** "Why choose" band: orbs scale/drop in on scroll above soft cards. */
 export function ValuePillarGrid() {
   return (
-    <section id="why-choose" className="bg-white py-20 lg:py-28">
-      <div className="mx-auto max-w-[1040px] px-6 sm:px-8">
-        <Reveal>
-          <h2 className="text-center font-display text-[22px] font-normal uppercase tracking-[0.03em] text-[#111111] sm:text-[26px]">
-            WHY CHOOSE {BRAND.name}?
+    <section
+      id="why-choose"
+      aria-labelledby="why-choose-title"
+      className="overflow-clip bg-white px-4 pb-[clamp(72px,9vw,110px)] pt-[clamp(56px,11vw,115px)]"
+    >
+      <div className="mx-auto max-w-[960px] text-center">
+        <Reveal variant="float-in">
+          <h2 id="why-choose-title" className="display-xl">
+            Why choose {BRAND.name}?
           </h2>
         </Reveal>
-
-        <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          {VALUE_PILLARS.map((pillar, index) => (
-            <Reveal
-              key={pillar.id}
-              variant="scale"
-              delayMs={index * 60}
-              className="flex h-full flex-col items-center"
-            >
-              <div
-                className="relative flex h-[120px] w-[120px] shrink-0 items-center justify-center rounded-full border border-white/90 shadow-[0_14px_28px_-10px_rgba(9,54,40,0.16)]"
-                style={{
-                  background:
-                    "radial-gradient(circle at 32% 28%, #ffffff 0%, #f5f3f0 60%, #e5e0db 100%)",
-                }}
-              >
-                <span
-                  className="absolute right-5 top-5 h-2.5 w-2.5 rounded-full bg-[#D4A437]"
-                  aria-hidden="true"
-                />
-                <PillarIcon iconKey={pillar.iconKey} />
-              </div>
-
-              <div className="mt-7 flex w-full flex-1 flex-col rounded-lg bg-[#F9F8F6] px-5 py-6 text-center">
-                <h3 className="font-display text-[15px] font-semibold text-[#093628]">
-                  {pillar.title}
-                </h3>
-                <p className="mt-2.5 text-[12.5px] leading-[1.6] text-[#4B5563]">
-                  {pillar.description}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <Reveal variant="fade">
+          <p className="mt-4 text-[clamp(16px,2.45vw,25px)] uppercase leading-[1.5]">
+            Considered details in every bottle.
+          </p>
+        </Reveal>
       </div>
+
+      <ul className="mx-auto mt-[clamp(36px,5vw,56px)] grid max-w-[960px] grid-cols-2 gap-x-[10px] gap-y-8 lg:grid-cols-4 lg:gap-x-[16px]">
+        {VALUE_PILLARS.map((pillar) => (
+          <li key={pillar.id} className="flex flex-col">
+            <div className="sd-orb-in">
+              <PearlOrb iconKey={pillar.iconKey} />
+            </div>
+            <div className="mt-[clamp(28px,6vw,64px)] flex flex-1 flex-col rounded-[10px] bg-card-subtle px-4 py-6 text-center sm:px-5">
+              <h3 className="font-sans text-[clamp(16px,1.95vw,20px)] font-bold tracking-[-0.01em] text-ink">
+                {pillar.title}
+              </h3>
+              <p className="mt-3 text-[clamp(14px,1.56vw,16px)] leading-[1.3] text-ink-soft">
+                {pillar.description}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

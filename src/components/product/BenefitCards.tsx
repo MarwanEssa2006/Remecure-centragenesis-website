@@ -46,14 +46,14 @@ function BenefitIcon({
 /** Warm beige benefits band harmonized with the homepage orb & card cadence. */
 export function BenefitCards({ product }: { product: Product }) {
   return (
-    <section className="bg-[#F3EEE8] py-20 lg:py-24">
+    <section className="bg-band-warm py-20 lg:py-24">
       <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
         <Reveal>
           <div className="text-center">
-            <p className="font-display text-xs font-medium uppercase tracking-[0.08em] text-[#4B5563]">
+            <p className="text-[13px] uppercase tracking-[0.02em] text-ink-muted">
               Documented Benefits
             </p>
-            <h2 className="font-display mt-2.5 text-2xl font-medium uppercase tracking-[0.02em] text-[#111111] sm:text-3xl">
+            <h2 className="display-lg mt-3">
               {product.name} Support Profile
             </h2>
           </div>
@@ -63,7 +63,7 @@ export function BenefitCards({ product }: { product: Product }) {
           {product.benefits.map((benefit, index) => (
             <Reveal
               key={benefit.title}
-              variant="scale"
+              variant="fade-up"
               delayMs={index * 60}
               className="flex h-full flex-col items-center"
             >
@@ -79,11 +79,11 @@ export function BenefitCards({ product }: { product: Product }) {
                   color={product.accentTextHex}
                 />
               </div>
-              <article className="mt-5 flex w-full flex-1 flex-col rounded-lg bg-white/95 px-5 py-6 text-center">
-                <h3 className="font-display text-[15px] font-semibold text-[#093628]">
+              <article className="mt-5 flex w-full flex-1 flex-col rounded-[10px] bg-white/95 px-5 py-6 text-center">
+                <h3 className="font-sans text-[17px] font-bold text-ink">
                   {benefit.title}
                 </h3>
-                <p className="mt-2 text-[13px] leading-[1.6] text-[#4B5563]">
+                <p className="mt-2 text-[13px] leading-[1.6] text-ink-soft">
                   {benefit.description}
                 </p>
               </article>

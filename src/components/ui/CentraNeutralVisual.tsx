@@ -7,7 +7,11 @@ interface CentraNeutralVisualProps {
   className?: string;
 }
 
-/** Neutral temporary studio stand-in for Centra Genesis Kids until packaging artwork is approved. */
+/**
+ * Neutral stand-in for Centra Genesis Kids. The supplied carton artwork prints
+ * claims that conflict with the product sheet, so it is not displayed until
+ * approved artwork is provided (see PENDING_CONFIRMATIONS.md, item 1).
+ */
 export function CentraNeutralVisual({
   compact = false,
   className,
@@ -15,59 +19,40 @@ export function CentraNeutralVisual({
   return (
     <div
       className={cn(
-        "flex h-full w-full flex-col items-center justify-between rounded-xl border border-[#E5E7EB]/80 bg-gradient-to-b from-[#FAF8F5] via-white to-[#F3EEE8]/70 text-center",
-        compact ? "p-3" : "p-6 sm:p-8",
+        "flex h-full w-full flex-col items-center justify-center text-center",
         className
       )}
     >
-      <div className="flex w-full items-center justify-between">
-        <span className="h-2 w-2 rounded-full bg-[#00D2E8]" aria-hidden="true" />
-        <span className="font-display text-[10px] font-semibold uppercase tracking-[0.08em] text-[#007B8A]">
-          100 mL Syrup
-        </span>
-      </div>
-
-      <div className="my-auto flex flex-col items-center py-2">
-        <Image
-          src={BRAND.logoPath}
-          alt={BRAND.name}
-          width={BRAND.logoWidth}
-          height={BRAND.logoHeight}
-          className={cn(
-            "w-auto object-contain",
-            compact ? "h-8" : "h-12 sm:h-14"
-          )}
-        />
-        <span
-          className={cn(
-            "rounded-full bg-[#00D2E8]",
-            compact ? "my-2 h-0.5 w-7" : "my-3 h-1 w-10"
-          )}
-          aria-hidden="true"
-        />
-        <p
-          className={cn(
-            "font-display font-bold tracking-tight text-[#093628]",
-            compact ? "text-xs" : "text-base sm:text-lg"
-          )}
-        >
-          Centra Genesis Kids
-        </p>
-        {!compact && (
-          <p className="mt-1 text-xs text-[#4B5563]">
-            100 mg Coenzyme Q10 · 10 mg Vitamin E
-          </p>
-        )}
-      </div>
-
-      <p
+      {/* Amber-glass bottle silhouette */}
+      <div
         className={cn(
-          "rounded-full border border-[#E5E7EB] bg-white/90 px-3 py-1 font-medium text-[#6B7280]",
-          compact ? "text-[9px]" : "text-[11px]"
+          "relative flex flex-col items-center",
+          compact ? "w-[44%]" : "w-[40%]"
         )}
+        aria-hidden="true"
       >
-        Packaging Visual Pending Approval
-      </p>
+        <div className="h-[0.9em] w-[46%] rounded-t-[4px] bg-[#1b1b1b] [font-size:clamp(10px,3vw,28px)]" />
+        <div className="h-[0.35em] w-[40%] bg-[#3a2410] [font-size:clamp(10px,3vw,28px)]" />
+        <div className="relative aspect-[3/4] w-full rounded-[18%_18%_10%_10%/12%_12%_6%_6%] bg-gradient-to-br from-[#8a4a12] via-[#5b2e08] to-[#3a1c04] shadow-[0_18px_30px_-16px_rgba(0,0,0,0.45)]">
+          <div className="absolute inset-x-[8%] top-[26%] bottom-[16%] flex flex-col items-center justify-center rounded-[4px] bg-white/95 px-1">
+            <Image
+              src={BRAND.logoTrimPath}
+              alt=""
+              width={BRAND.logoWidth}
+              height={BRAND.logoHeight}
+              className="h-auto w-[46%]"
+            />
+            <span className="mt-[6%] h-[2px] w-[34%] rounded-full bg-[#00D2E8]" />
+          </div>
+          <div className="absolute left-[14%] top-[6%] h-[70%] w-[9%] rounded-full bg-white/15" />
+        </div>
+      </div>
+
+      {!compact && (
+        <p className="mt-3 text-[11px] uppercase tracking-[0.02em] text-ink-muted">
+          Packaging visual pending approval
+        </p>
+      )}
     </div>
   );
 }

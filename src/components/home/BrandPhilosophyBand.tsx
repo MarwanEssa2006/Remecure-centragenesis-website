@@ -1,85 +1,65 @@
 import Image from "next/image";
-import { Reveal } from "@/components/ui/Reveal";
+import { StudioBackdrop } from "@/components/ui/StudioBackdrop";
 import { BRAND } from "@/data/brand";
+import { PRODUCTS } from "@/data/products";
 
-/** Full-bleed horizontal philosophy split matching Screenshot 4 left-of-center vertical card. */
+const [, ferro, grow] = PRODUCTS;
+
+/**
+ * Philosophy split: a sunlit interior scene drifting horizontally behind a
+ * left-hand frosted card that tumbles away in 3D during the second half of
+ * its view timeline (cover 50% → 100%), mirroring the reference.
+ */
 export function BrandPhilosophyBand() {
   return (
     <section
       id="philosophy"
-      className="relative flex min-h-[480px] w-full items-center overflow-hidden bg-gradient-to-r from-[#EDE7DF] via-[#F4F0EA] to-[#DDEAF5] py-14 lg:min-h-[540px]"
+      aria-labelledby="philosophy-title"
+      className="sd-section relative min-h-[clamp(720px,85vw,868px)] overflow-clip"
     >
-      {/* Subtle sunlit studio right-side arch/pedestal framing */}
-      <div
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="absolute right-0 top-0 h-full w-[56%] bg-gradient-to-l from-[#CDE3F8]/70 via-[#E7F0F7]/50 to-transparent" />
-        <div className="absolute bottom-0 right-0 h-28 w-[60%] bg-gradient-to-t from-[#E8E2DA] to-white/75" />
-      </div>
+      <div className="sd-parallax-x absolute -inset-x-[9%] inset-y-0">
+        <StudioBackdrop variant="interior" />
 
-      {/* Right-side crest & verified packshots rising along bottom right */}
-      <div
-        className="pointer-events-none absolute bottom-3 right-[4%] hidden items-end gap-4 md:flex lg:right-[7%] lg:gap-6"
-        aria-hidden="true"
-      >
-        <div className="mb-12 rounded-xl bg-white/80 p-3 backdrop-blur-sm">
+        <div className="absolute bottom-[12%] right-[33%] aspect-[701/756] w-[28%] max-w-[310px]">
           <Image
-            src={BRAND.logoPath}
-            alt=""
-            width={BRAND.logoWidth}
-            height={BRAND.logoHeight}
-            className="h-20 w-auto object-contain lg:h-24"
-          />
-        </div>
-        <div className="relative aspect-[6/5] w-[190px] lg:w-[230px]">
-          <Image
-            src="/images/products/ferro-genesis-kids.jpg"
+            src={ferro.cutoutPath!}
             alt=""
             fill
-            sizes="230px"
-            className="object-contain mix-blend-multiply"
+            sizes="(max-width: 768px) 40vw, 330px"
+            className="object-contain drop-shadow-[0_22px_26px_rgba(80,50,20,0.25)]"
           />
         </div>
-        <div className="relative aspect-[6/5] w-[190px] lg:w-[230px]">
+        <div className="absolute bottom-[10%] right-[7%] aspect-[701/756] w-[26%] max-w-[290px]">
           <Image
-            src="/images/products/grow-genesis-kids.jpg"
+            src={grow.cutoutPath!}
             alt=""
             fill
-            sizes="230px"
-            className="object-contain mix-blend-multiply"
+            sizes="(max-width: 768px) 36vw, 290px"
+            className="object-contain drop-shadow-[0_22px_26px_rgba(80,50,20,0.25)]"
           />
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 sm:px-10">
-        <Reveal>
-          <div className="max-w-[340px] rounded-[4px] bg-white/90 p-7 backdrop-blur-md sm:p-9">
-            <h2 className="font-display text-[28px] font-medium uppercase leading-[1.1] tracking-[0.01em] text-[#111111] sm:text-[34px]">
-              MADE FOR
-              <br />
-              BRIGHTER
-              <br />
-              TOMORROWS
-            </h2>
+      <div className="relative z-10 px-4 pt-[clamp(40px,8vw,84px)] sm:px-5">
+        <div className="sd-tumble-out glass-panel w-full max-w-[470px] bg-white/55 px-6 py-8 sm:px-[26px] sm:py-[34px]">
+          <h2 id="philosophy-title" className="display-xl">
+            Made for brighter tomorrows
+          </h2>
+          <p className="mt-4 text-[clamp(18px,2.55vw,26px)] uppercase leading-[1.5]">
+            Healthy kids, brighter tomorrows.
+          </p>
 
-            <p className="mt-3 text-[12px] font-normal uppercase tracking-[0.04em] text-[#333333]">
-              HEALTHY KIDS, BRIGHTER TOMORROWS.
-            </p>
-
-            <p className="mt-5 text-[12.5px] leading-[1.6] text-[#222222]">
-              We believe daily nutritional support should fit naturally into a
-              child&apos;s routine. Every {BRAND.name} Kids formula is created as
-              a 100 mL natural cola-flavoured oral syrup kids enjoy taking.
-            </p>
-
-            <p className="mt-3 text-[11.5px] leading-[1.6] text-[#666666]">
-              Presented in protective amber glass bottles across three targeted
-              formulations for antioxidant protection, blood health &amp; energy,
-              and healthy growth.
-            </p>
-          </div>
-        </Reveal>
+          <p className="mt-5 text-[clamp(16px,1.76vw,18px)] font-medium leading-[1.3]">
+            We believe daily nutritional support should fit naturally into a
+            child&apos;s routine. That is why every {BRAND.name} Kids formula is
+            a 100 mL oral syrup with a natural cola flavour.
+          </p>
+          <p className="mt-4 text-[clamp(14px,1.56vw,16px)] leading-[1.3]">
+            Presented in protective amber glass bottles, across three targeted
+            formulations: antioxidant protection, blood health &amp; energy, and
+            healthy growth.
+          </p>
+        </div>
       </div>
     </section>
   );

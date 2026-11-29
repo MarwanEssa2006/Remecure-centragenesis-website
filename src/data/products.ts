@@ -39,6 +39,8 @@ export interface Product {
   flavour: string;
   packagingFormat: string;
   imagePath: string;
+  /** Transparent-background packshot derived from imagePath (omitted when the artwork is not approved for display). */
+  cutoutPath?: string;
   imageAlt: string;
   accentHex: string;
   accentTextHex: string;
@@ -154,6 +156,7 @@ export const PRODUCTS: readonly [Product, Product, Product] = [
     flavour: "Natural Cola Flavour",
     packagingFormat: "100 mL amber glass bottle with black ribbed cap in outer carton",
     imagePath: "/images/products/ferro-genesis-kids.jpg",
+    cutoutPath: "/images/products/ferro-genesis-kids-cutout.png",
     imageAlt:
       "Ferro Genesis Kids 100 mL carton and amber glass oral syrup bottle",
     accentHex: "#F5007A",
@@ -259,6 +262,7 @@ export const PRODUCTS: readonly [Product, Product, Product] = [
     flavour: "Natural Cola Flavour",
     packagingFormat: "100 mL amber glass bottle with black ribbed cap in outer carton",
     imagePath: "/images/products/grow-genesis-kids.jpg",
+    cutoutPath: "/images/products/grow-genesis-kids-cutout.png",
     imageAlt:
       "Grow Genesis Kids 100 mL carton and amber glass oral syrup bottle",
     accentHex: "#FDB913",

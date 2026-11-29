@@ -1,63 +1,65 @@
 import Link from "next/link";
-import { Reveal } from "@/components/ui/Reveal";
+import { ArrowUpRight } from "lucide-react";
+import { StudioBackdrop } from "@/components/ui/StudioBackdrop";
 import { PRODUCTS } from "@/data/products";
 
-/** Full-bleed sunlit wall banner with centered frosted exploration card matching Screenshot 5 top. */
+/**
+ * Full-bleed sunlit wall with vertical parallax and a centred frosted card that
+ * tumbles into place in 3D (cover −150px → cover 50%), as on the reference's
+ * "follow us" band. Product links take the place of social icons.
+ */
 export function TransparencyBanner() {
   return (
     <section
       id="transparency"
-      className="relative flex min-h-[400px] w-full items-center justify-center overflow-hidden bg-[#F4F5F6] px-5 py-16 lg:min-h-[450px]"
+      aria-labelledby="transparency-title"
+      className="sd-section relative flex min-h-[clamp(680px,85vw,870px)] items-center justify-center overflow-clip px-4 py-20"
     >
-      {/* Subtle diagonal sunlit architectural shadow mimicking Screenshot 5 wall contrast */}
-      <div
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div
-          className="absolute -left-24 bottom-0 h-[120%] w-[58%] bg-gradient-to-tr from-[#9AA8BA]/35 via-[#C4CEDB]/20 to-transparent"
-          style={{ clipPath: "polygon(0 28%, 72% 10%, 92% 100%, 0% 100%)" }}
-        />
-        <div className="absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-white/70 to-transparent" />
+      <div className="sd-parallax-y absolute inset-x-0 -top-[13%] -bottom-[13%]">
+        <StudioBackdrop variant="wall" />
       </div>
 
-      <Reveal className="relative z-10 w-full max-w-[380px]">
-        <div className="rounded-[4px] border border-white/70 bg-white/85 px-8 py-10 text-center shadow-[0_8px_32px_rgba(0,0,0,0.04)] backdrop-blur-xl">
-          <h2 className="font-display text-[26px] font-medium uppercase leading-[1.12] tracking-[0.01em] text-black sm:text-[31px]">
-            EXPLORE.
-            <br />
-            EVERY FORMULA
-            <br />
-            IN DETAIL.
-          </h2>
+      <div className="sd-tumble-in glass-panel relative z-10 w-full max-w-[620px] bg-white/50 px-5 py-10 text-center sm:px-12 sm:py-[52px]">
+        <h2 id="transparency-title" className="display-xl mx-auto max-w-[600px]">
+          Explore every formula in detail.
+        </h2>
+        <p className="mt-5 text-[clamp(16px,2.45vw,25px)] uppercase leading-[1.5]">
+          Ingredients, amounts &amp; specifications.
+        </p>
 
-          <p className="mt-3 text-[11px] font-normal uppercase tracking-[0.04em] text-[#333333] sm:text-[12px]">
-            VERIFIED ACTIVE INGREDIENTS &amp; SPECS.
-          </p>
+        <p className="lede mx-auto mt-5 max-w-[492px]">
+          Review documented active ingredient quantities and complete
+          composition lists for each syrup.
+        </p>
+        <p className="lede-secondary mx-auto mt-2 max-w-[492px]">
+          Where a source sheet does not state an amount, we say so.
+        </p>
 
-          <p className="mt-4 text-[12px] leading-[1.6] text-[#222222]">
-            Review active ingredient quantities, complete composition lists, and
-            documented product specifications for each syrup.
-          </p>
-
-          <div className="mt-6 flex items-center justify-center gap-5">
-            {PRODUCTS.map((product) => (
+        <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
+          {PRODUCTS.map((product) => (
+            <li key={product.slug}>
               <Link
-                key={product.slug}
                 href={`/products/${product.slug}`}
-                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#111111] transition-colors hover:text-[#093628]"
+                className="group inline-flex items-center gap-2 text-[16px] text-ink transition-colors hover:text-brand-primary-hover"
               >
                 <span
-                  className="h-2 w-2 rounded-full"
+                  className="h-2.5 w-2.5 rounded-full"
                   style={{ backgroundColor: product.accentHex }}
                   aria-hidden="true"
                 />
-                <span>{product.name.replace(" Genesis Kids", "")}</span>
+                <span className="underline-offset-4 group-hover:underline">
+                  {product.name.replace(" Genesis Kids", "")}
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">{product.name}</span>
               </Link>
-            ))}
-          </div>
-        </div>
-      </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

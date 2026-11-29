@@ -15,7 +15,12 @@ export interface BrandConfig {
   name: string;
   tagline: string;
   taglineLines: readonly [string, string];
+  /** Original full-canvas logo (used for favicon). */
   logoPath: string;
+  /** Tightly cropped colour logo on transparent background. */
+  logoTrimPath: string;
+  /** Tightly cropped white silhouette for the black header. */
+  logoWhitePath: string;
   logoWidth: number;
   logoHeight: number;
   disclaimer: string;
@@ -34,8 +39,10 @@ export const BRAND: BrandConfig = {
   tagline: "Healthy Kids, Brighter Tomorrows",
   taglineLines: ["Healthy kids,", "brighter tomorrows."],
   logoPath: "/images/brand/centragenesis-logo.png",
-  logoWidth: 1024,
-  logoHeight: 724,
+  logoTrimPath: "/images/brand/centragenesis-logo-trim.png",
+  logoWhitePath: "/images/brand/centragenesis-logo-white.png",
+  logoWidth: 584,
+  logoHeight: 537,
   disclaimer:
     "This product is a dietary supplement and is not intended to diagnose, treat, or cure any disease.",
   copyrightName: "CENTRAGENESIS",

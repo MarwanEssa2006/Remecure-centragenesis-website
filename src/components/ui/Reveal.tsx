@@ -1,29 +1,57 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ElementType,
+  type ReactNode,
+} from "react";
 import { cn } from "@/lib/utils";
+
+export type RevealVariant = "fade" | "float-in" | "fade-up";
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
+  /** Delay before the transition starts. */
   delayMs?: number;
-  variant?: "fade-up" | "scale";
+  /** Transition length; the reference uses 1100–1300 ms entrances. */
+  durationMs?: number;
+  /** CSS easing; defaults to the reference's easeInOutSine curve. */
+  easing?: string;
+  variant?: RevealVariant;
+  as?: ElementType;
+  /** Fire on mount instead of on scroll (used for above-the-fold content). */
+  immediate?: boolean;
 }
 
-/** Smoothly reveals content on scroll while respecting prefers-reduced-motion. */
+/**
+ * One-shot entrance animation that plays when the element enters the viewport,
+ * mirroring the reference site's fadeIn / floatIn behaviour.
+ * Respects prefers-reduced-motion via globals.css.
+ */
 export function Reveal({
   children,
   className,
   delayMs = 0,
+  durationMs = 1200,
+  easing,
   variant = "fade-up",
+  as: Tag = "div",
+  immediate = false,
 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const node = ref.current;
-    if (!node || typeof IntersectionObserver === "undefined") {
-      return;
+    if (!node) return;
+
+    if (immediate || typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setVisible(true));
+      return () => cancelAnimationFrame(frame);
     }
 
     const observer = new IntersectionObserver(
@@ -31,28 +59,32 @@ export function Reveal({
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setVisible(true);
-            observer.unobserve(entry.target);
+            observer.disconnect();
           }
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [immediate]);
 
-  const baseClass = variant === "scale" ? "reveal-scale-base" : "reveal-base";
-  const visibleClass =
-    variant === "scale" ? "reveal-scale-visible" : "reveal-visible";
+  const style: CSSProperties & Record<`--${string}`, string> = {
+    "--reveal-duration": `${durationMs}ms`,
+    "--reveal-delay": `${delayMs}ms`,
+  };
+  if (easing) style["--reveal-ease"] = easing;
 
   return (
-    <div
+    <Tag
       ref={ref}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={cn(baseClass, visible && visibleClass, className)}
+      data-variant={variant}
+      data-visible={visible ? "true" : "false"}
+      style={style}
+      className={cn("reveal", className)}
     >
       {children}
-    </div>
+    </Tag>
   );
 }

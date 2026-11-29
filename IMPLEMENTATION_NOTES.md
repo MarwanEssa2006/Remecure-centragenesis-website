@@ -56,3 +56,39 @@ Only verified company brand and product image files were copied into `public/ima
 3. **Origin Scope Control:** `"Manufactured in Spain for RemeCure"` is attributed exclusively to `Ferro Genesis Kids` where documented, and never generalized to `Centra Genesis Kids` or `Grow Genesis Kids`.
 4. **No Fabricated Quantities or Details:** Missing amounts for `Grow Genesis Kids` secondary actives explicitly render as *"Not specified in source sheet"*; missing dosage (mL), age ranges, storage, certifications, and contact channels are omitted or cleanly documented as pending.
 5. **Next.js 16 Compatibility:** `cacheComponents: true` in `next.config.ts` works directly with `generateStaticParams` and `notFound()` without deprecated segment config exports.
+
+---
+
+## Reference-fidelity pass (2026-11-29) — holavitamins.com
+
+The site was re-measured against the live reference (holavitamins.com, a single-page Wix site) and rebuilt section by section with our own brand, copy and products. No reference copy, logos or imagery are used.
+
+### Measured design system (reference @ 1024 px)
+- Fonts: **Questrial** 400 display (uppercase, −0.05em tracking, 62–68 px H2/H1, 78 px footer lockup) and **Space Grotesk** body (20/26 lede, 17/22 secondary, 26–32 px uppercase sublines).
+- Canvas: `#000` 60 px sticky header · `#F6F6F6` page · `#F3EBE3` warm bands · `#FFFFFF` "why choose" band · dark-green ink. Active nav = accent + underline (reference pink → our gold `#D4A437`).
+- Section order/heights: hero 1071 → seal + format band 598 → collection → statement 868 → philosophy 868 → why-choose 979 → follow/explore 870 → footer 718.
+
+### Motion (reproduced with native CSS, no new dependencies)
+| Effect | Reference timing | Implementation |
+| :--- | :--- | :--- |
+| Seal spin | 360° Y-flip in 44% of 5.5 s, infinite, overshoot easing | `.seal-flip` keyframes |
+| Heading float-in / subline fade-in | 1.2 s, `cubic-bezier(.445,.05,.55,.95)`, −60 px X | `<Reveal variant="float-in" | "fade">` |
+| Gallery tiles | fade 1.1 / 1.2 / 1.3 s per column, ease-in | `<Reveal durationMs easing="ease-in">` |
+| Hero & explore backgrounds | vertical parallax over `cover` range | `.sd-parallax-y` (view timeline) |
+| Statement & philosophy backgrounds | −7% → 7% horizontal drift | `.sd-parallax-x` |
+| Pillar orbs | translateY(−20vh) scale(1.7) → rest, cover −4px → 50% | `.sd-orb-in` |
+| Explore card | 3D tumble-in, cover −150px → 50% | `.sd-tumble-in` |
+| Philosophy card | 3D tumble-out, cover 50% → 100% | `.sd-tumble-out` |
+
+Scroll-driven effects are wrapped in `@supports (animation-timeline: view())`; other browsers show the resting layout. All motion is disabled under `prefers-reduced-motion`.
+
+### New / derived assets
+- `public/images/brand/centragenesis-logo-trim.png` (cropped colour logo) and `centragenesis-logo-white.png` (white silhouette for the black header), derived from the supplied logo.
+- `public/images/products/{ferro,grow}-genesis-kids-cutout.png` — transparent-background versions of the supplied mockups.
+- Centra Genesis Kids continues to use a neutral bottle stand-in (`CentraNeutralVisual`) because its carton artwork conflicts with the product sheet.
+- Lifestyle photography is **not available**: hero, philosophy and explore scenes are painted with CSS (`StudioBackdrop`) and should be swapped for brand photos when supplied.
+
+### Other changes
+- `/products/[slug]` sets `export const instant = false` (all slugs are prerendered; resolves the Next 16 "URL data during prerendering" dev error).
+- `next/image` `priority` (deprecated in Next 16) replaced by `loading="eager"`.
+- Retail-channel and social links from the reference are intentionally omitted until real URLs are provided.

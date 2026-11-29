@@ -1,98 +1,298 @@
 @import "tailwindcss";
 
+/*
+ * Design system mirrored from the reference experience:
+ * - Display: Questrial 400, uppercase, very tight tracking (-0.05em)
+ * - Text:    Space Grotesk 400, slight negative tracking (-0.01em)
+ * - Canvas:  #F6F6F6 page, #F3EBE3 warm bands, #FFFFFF feature band, #000 header
+ * - Ink:     CENTRAGENESIS deep forest green; gold accent for active states
+ */
 :root {
-  --bg-page: #ffffff;
-  --bg-band-warm: #f3eee8;
+  --bg-page: #f6f6f6;
+  --bg-band-warm: #f3ebe3;
+  --bg-band-white: #ffffff;
   --bg-card-subtle: #f9f8f6;
-  --bg-corporate-dark: #093628;
+  --bg-header: #000000;
+
+  --ink: #093628;
+  --ink-soft: #2f4a40;
+  --ink-muted: #5d6f68;
 
   --brand-primary: #093628;
   --brand-primary-hover: #0e4d39;
   --brand-gold: #d4a437;
   --brand-gold-soft: #f4d573;
 
-  --text-primary: #111111;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --border-subtle: #e5e7eb;
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-soft);
+  --text-muted: var(--ink-muted);
+  --border-subtle: #e3e0da;
 
   --accent-centra: #00d2e8;
   --accent-centra-text: #007b8a;
-  --accent-centra-tint: #e6fafc;
-
   --accent-ferro: #f5007a;
   --accent-ferro-text: #b8005c;
-  --accent-ferro-tint: #fff0f7;
-
   --accent-grow: #fdb913;
   --accent-grow-text: #946800;
-  --accent-grow-tint: #fffbeb;
 
-  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Questrial", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --header-h: 60px;
+  --ease-wix: cubic-bezier(0.445, 0.05, 0.55, 0.95);
 }
 
 @theme inline {
   --color-background: var(--bg-page);
   --color-foreground: var(--text-primary);
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-gold: var(--brand-gold);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-page: var(--bg-page);
   --color-band-warm: var(--bg-band-warm);
   --color-card-subtle: var(--bg-card-subtle);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-display {
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+}
+
+/* Reference display heading: Questrial, uppercase, -0.05em tracking, 1.1 leading */
+.display-xl {
   font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(28px, 6.1vw, 64px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(26px, 4.4vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+
+.display-hero {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(28px, 6.6vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.subhead {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  font-size: clamp(18px, 3.1vw, 32px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.lede {
+  font-size: clamp(16px, 1.95vw, 20px);
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.lede-secondary {
+  font-size: clamp(14px, 1.66vw, 17px);
+  line-height: 1.3;
+}
+
+/* Frosted glass panel used for hero, philosophy and follow cards */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  border-radius: 10px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand-primary);
-  outline-offset: 2px;
+  outline: 2px solid var(--brand-gold);
+  outline-offset: 3px;
 }
 
-.reveal-base {
+/* ------------------------------------------------------------------ */
+/* Time-based entrance animations (triggered by <Reveal>)             */
+/* Durations and easings measured on the reference experience.        */
+/* ------------------------------------------------------------------ */
+
+.reveal {
+  transition-property: opacity, transform;
+  transition-duration: var(--reveal-duration, 1200ms);
+  transition-timing-function: var(--reveal-ease, var(--ease-wix));
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal[data-variant="fade"] {
   opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-scale-base {
+.reveal[data-variant="float-in"] {
   opacity: 0;
-  transform: scale(1.08);
-  transition:
-    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-60px);
 }
 
-.reveal-scale-visible {
+.reveal[data-variant="fade-up"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal[data-visible="true"] {
   opacity: 1;
-  transform: scale(1);
+  transform: none;
+}
+
+/* Continuous 3D flip used on the seal: 360deg Y spin in 44% of 5.5s, then rest */
+@keyframes seal-flip {
+  0% {
+    transform: perspective(800px) rotate3d(0, 1, 0, 0deg);
+    animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  44%,
+  100% {
+    transform: perspective(800px) rotate3d(0, 1, 0, 360deg);
+  }
+}
+
+.seal-flip {
+  animation: seal-flip 5.5s linear infinite;
+}
+
+@keyframes float-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(8deg);
+  }
+}
+
+.float-drift {
+  animation: float-drift 6s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Scroll-driven animations (view timelines, as used on the reference) */
+/* Browsers without support simply render the resting state.           */
+/* ------------------------------------------------------------------ */
+
+@keyframes sd-parallax-y {
+  from {
+    transform: translate3d(0, -11%, 0);
+  }
+  to {
+    transform: translate3d(0, 11%, 0);
+  }
+}
+
+@keyframes sd-parallax-x {
+  from {
+    transform: translate3d(-7%, 0, 0);
+  }
+  to {
+    transform: translate3d(7%, 0, 0);
+  }
+}
+
+@keyframes sd-orb-in {
+  from {
+    transform: translateY(-20vh) scale(1.7);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes sd-tumble-in {
+  from {
+    transform: perspective(1000px) translateY(-20vh) rotateZ(-100deg)
+      rotateY(-100deg) rotateX(-200deg);
+  }
+  to {
+    transform: perspective(1000px);
+  }
+}
+
+@keyframes sd-tumble-out {
+  from {
+    transform: perspective(1000px);
+  }
+  to {
+    transform: perspective(1000px) rotateZ(45deg) rotateY(90deg)
+      rotateX(135deg);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  /* Layers are oversized so the translation never exposes an edge. */
+  .sd-parallax-y {
+    animation: sd-parallax-y linear both;
+    animation-timeline: --sd-section;
+    animation-range: cover 0% cover 100%;
+  }
+
+  .sd-parallax-x {
+    animation: sd-parallax-x linear both;
+    animation-timeline: --sd-section;
+    animation-range: cover 0% cover 100%;
+  }
+
+  .sd-section {
+    view-timeline-name: --sd-section;
+    view-timeline-axis: block;
+  }
+
+  .sd-orb-in {
+    animation: sd-orb-in linear both;
+    animation-timeline: view();
+    animation-range: cover calc(0% - 4px) cover 50%;
+  }
+
+  .sd-tumble-in {
+    animation: sd-tumble-in linear both;
+    animation-timeline: view();
+    animation-range: cover calc(0% - 150px) cover 50%;
+  }
+
+  .sd-tumble-out {
+    animation: sd-tumble-out linear both;
+    animation-timeline: view();
+    animation-range: cover 50% cover 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,18 +300,20 @@ h4,
     scroll-behavior: auto;
   }
 
-  .reveal-base,
-  .reveal-scale-base {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .seal-flip,
+  .float-drift,
+  .sd-parallax-y,
+  .sd-parallax-x,
+  .sd-orb-in,
+  .sd-tumble-in,
+  .sd-tumble-out {
+    animation: none !important;
+    transform: none !important;
   }
 }

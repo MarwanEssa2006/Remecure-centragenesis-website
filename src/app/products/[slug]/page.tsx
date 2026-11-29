@@ -12,6 +12,10 @@ import {
   getRelatedProducts,
 } from "@/data/products";
 
+// Every product slug is prerendered via generateStaticParams; unknown slugs
+// resolve to notFound(), so a blocking (non-instant) route is the correct mode.
+export const instant = false;
+
 export function generateStaticParams() {
   return PRODUCTS.map((product) => ({
     slug: product.slug,

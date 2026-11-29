@@ -13,7 +13,7 @@ interface MobileNavDrawerProps {
   triggerRef: RefObject<HTMLButtonElement | null>;
 }
 
-/** Focus-trapped dark forest green slide-over mobile drawer matching the sticky header. */
+/** Focus-trapped full-screen black mobile menu that matches the sticky header. */
 export function MobileNavDrawer({
   isOpen,
   onClose,
@@ -73,102 +73,83 @@ export function MobileNavDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 md:hidden"
+      ref={panelRef}
+      className="fixed inset-0 z-50 flex flex-col bg-black text-white md:hidden"
       role="dialog"
       aria-modal="true"
-      aria-label="Mobile Navigation Menu"
+      aria-label="Mobile navigation menu"
     >
-      <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
-        onClick={onClose}
-        aria-hidden="true"
-      />
+      <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between px-4">
+        <Link
+          href="/"
+          onClick={onClose}
+          className="inline-flex items-center"
+          aria-label={`${BRAND.name} — Homepage`}
+        >
+          <Image
+            src={BRAND.logoWhitePath}
+            alt={BRAND.name}
+            width={BRAND.logoWidth}
+            height={BRAND.logoHeight}
+            className="h-[40px] w-auto"
+          />
+        </Link>
 
-      <div
-        ref={panelRef}
-        className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col bg-[#093628] text-white shadow-2xl"
-      >
-        <div className="flex h-[58px] items-center justify-between border-b border-white/15 px-5">
-          <Link
-            href="/"
-            onClick={onClose}
-            className="inline-flex items-center rounded bg-white px-2 py-0.5"
-            aria-label="CENTRAGENESIS Home"
-          >
-            <Image
-              src={BRAND.logoPath}
-              alt={BRAND.name}
-              width={BRAND.logoWidth}
-              height={BRAND.logoHeight}
-              className="h-7 w-auto object-contain"
-            />
-          </Link>
+        <button
+          ref={closeBtnRef}
+          type="button"
+          onClick={onClose}
+          className="inline-flex h-11 w-11 items-center justify-center text-white"
+          aria-label="Close navigation menu"
+        >
+          <X className="h-6 w-6" strokeWidth={1.6} aria-hidden="true" />
+        </button>
+      </div>
 
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={onClose}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/20 text-white transition-colors hover:bg-white/10"
-            aria-label="Close navigation menu"
-          >
-            <X className="h-5 w-5" aria-hidden="true" />
-          </button>
-        </div>
+      <div className="flex flex-1 flex-col overflow-y-auto px-6 pb-8 pt-10">
+        <nav aria-label="Mobile sections" className="flex flex-col gap-5">
+          {BRAND.navLinks.map((item) => (
+            <Link
+              key={item.sectionId}
+              href={item.href}
+              onClick={onClose}
+              className="font-display text-[34px] uppercase leading-none tracking-[-0.05em] text-white transition-colors hover:text-brand-gold"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-        <div className="flex-1 overflow-y-auto px-5 py-6">
-          <nav aria-label="Mobile sections" className="space-y-1">
-            {BRAND.navLinks.map((item) => (
-              <Link
-                key={item.sectionId}
-                href={item.href}
-                onClick={onClose}
-                className="block rounded-lg px-3 py-2.5 text-sm font-medium text-white/95 transition-colors hover:bg-white/10 hover:text-[#F4D573]"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="mt-7 border-t border-white/15 pt-6">
-            <p className="font-display text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F4D573]">
-              Three Kids Formulations
-            </p>
-            <div className="mt-3 space-y-2">
-              {PRODUCTS.map((product) => (
+        <div className="mt-12 border-t border-white/15 pt-6">
+          <p className="text-[13px] uppercase tracking-[-0.01em] text-white/60">
+            The Kids Collection
+          </p>
+          <ul className="mt-4 flex flex-col gap-3">
+            {PRODUCTS.map((product) => (
+              <li key={product.slug}>
                 <Link
-                  key={product.slug}
                   href={`/products/${product.slug}`}
                   onClick={onClose}
-                  className="flex items-center justify-between rounded-lg border border-white/15 bg-white/[0.06] px-3.5 py-2.5 transition-colors hover:bg-white/10"
+                  className="flex items-center justify-between gap-3 text-[18px] text-white transition-colors hover:text-brand-gold"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <span className="flex items-center gap-3">
                     <span
-                      className="h-2 w-2 shrink-0 rounded-full"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
                       style={{ backgroundColor: product.accentHex }}
                       aria-hidden="true"
                     />
-                    <span className="text-xs font-medium text-white">
-                      {product.name}
-                    </span>
-                  </div>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 text-white/70"
-                    aria-hidden="true"
-                  />
+                    {product.name}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-white/60" aria-hidden="true" />
                 </Link>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="border-t border-white/15 px-5 py-4">
-          <p className="font-display text-[11px] font-semibold uppercase tracking-[0.06em] text-[#F4D573]">
-            {BRAND.tagline}
-          </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-white/75">
-            {BRAND.disclaimer}
-          </p>
-        </div>
+        <p className="mt-auto pt-10 text-[12px] leading-relaxed text-white/55">
+          {BRAND.disclaimer}
+        </p>
       </div>
     </div>
   );

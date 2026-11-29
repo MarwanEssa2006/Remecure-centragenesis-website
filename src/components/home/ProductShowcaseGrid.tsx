@@ -1,53 +1,75 @@
-import Image from "next/image";
 import Link from "next/link";
-import { CentraNeutralVisual } from "@/components/ui/CentraNeutralVisual";
+import { ProductVisual } from "@/components/ui/ProductVisual";
 import { Reveal } from "@/components/ui/Reveal";
 import { PRODUCTS } from "@/data/products";
 
-/** Frameless 3-column studio packshot gallery on pure white matching Screenshot 3 and Video 00:00-00:01. */
+/** Per-column entrance timings measured on the reference gallery (ease-in). */
+const COLUMN_DURATIONS = [1100, 1200, 1300] as const;
+
+/**
+ * Collection intro (large two-line heading, subline, bilingual-style lede pair)
+ * followed by the square-tile packshot gallery on the #F6F6F6 canvas.
+ */
 export function ProductShowcaseGrid() {
   return (
-    <section id="collection" className="bg-white py-20 lg:py-28">
-      <div className="mx-auto max-w-[1140px] px-6 sm:px-10">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3 lg:gap-16">
-          {PRODUCTS.map((product, index) => (
-            <Reveal key={product.slug} delayMs={index * 80}>
+    <section
+      id="collection"
+      className="bg-page px-4 pb-[clamp(80px,12vw,140px)] pt-[clamp(56px,8vw,96px)]"
+    >
+      <div className="mx-auto max-w-[897px] text-center">
+        <Reveal variant="float-in">
+          <h2 className="display-xl mx-auto max-w-[748px]">
+            Discover the kids collection
+          </h2>
+        </Reveal>
+        <Reveal variant="fade">
+          <p className="subhead mt-3">Three syrups. One cola flavour.</p>
+        </Reveal>
+
+        <Reveal variant="fade" delayMs={120}>
+          <p className="lede mx-auto mt-[clamp(20px,3vw,32px)]">
+            Centra Genesis Kids for antioxidant &amp; cellular support, Ferro
+            Genesis Kids for blood health, energy &amp; immunity, and Grow
+            Genesis Kids for healthy growth &amp; development.
+          </p>
+          <p className="lede-secondary mx-auto mt-3">
+            Each food supplement comes as a 100 mL oral syrup in a protective
+            amber glass bottle. Select a formula to see its full composition.
+          </p>
+        </Reveal>
+      </div>
+
+      <ul className="mx-auto mt-[clamp(40px,7vw,72px)] grid max-w-[689px] grid-cols-2 gap-[4px] sm:grid-cols-3 sm:gap-[10px]">
+        {PRODUCTS.map((product, index) => (
+          <li key={product.slug}>
+            <Reveal
+              variant="fade"
+              durationMs={COLUMN_DURATIONS[index % 3]}
+              easing="ease-in"
+            >
               <Link
                 href={`/products/${product.slug}`}
-                className="group flex flex-col items-center text-center"
+                className="group block"
+                aria-label={`${product.name} — ${product.subtitle}`}
               >
-                <div className="relative aspect-[6/5] w-full bg-white">
-                  {product.slug === "centra-genesis-kids" ? (
-                    <CentraNeutralVisual className="transition-transform duration-300 group-hover:-translate-y-1.5" />
-                  ) : (
-                    <Image
-                      src={product.imagePath}
-                      alt={product.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 90vw, 340px"
-                      className="object-contain transition-transform duration-300 group-hover:-translate-y-1.5"
+                <div className="relative aspect-square w-full overflow-clip">
+                  <div className="absolute inset-[9%] transition-transform duration-500 ease-[var(--ease-wix)] group-hover:scale-[1.05]">
+                    <ProductVisual
+                      product={product}
+                      sizes="(max-width: 640px) 50vw, 223px"
+                      compact
+                      decorative
                     />
-                  )}
+                  </div>
                 </div>
-
-                <div className="mt-5 flex flex-col items-center">
-                  <span
-                    className="h-[2px] w-7 rounded-full"
-                    style={{ backgroundColor: product.accentHex }}
-                    aria-hidden="true"
-                  />
-                  <h3 className="font-display mt-3 text-[15px] font-medium text-[#111111] transition-colors group-hover:text-[#093628]">
-                    {product.name}
-                  </h3>
-                  <p className="mt-1 max-w-[260px] text-[12px] leading-relaxed text-[#6B7280]">
-                    {product.subtitle}
-                  </p>
-                </div>
+                <p className="mt-2 text-center text-[13px] uppercase tracking-[-0.01em] text-ink-soft transition-colors group-hover:text-ink">
+                  {product.name}
+                </p>
               </Link>
             </Reveal>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
