@@ -1,13 +1,62 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { StudioBackdrop } from "@/components/ui/StudioBackdrop";
-import { PRODUCTS } from "@/data/products";
-
-const [, ferro, grow] = PRODUCTS;
+import { cn } from "@/lib/utils";
 
 /**
- * Full-bleed studio hero: a painted sky/stone scene with packshots on pedestals,
- * a slow vertical parallax (view timeline) and a centred frosted card that fades in.
+ * Hero-only versions of the packshots with the studio floor reflection
+ * removed (derived from the *-cutout.png files; packaging artwork unchanged),
+ * so the packs float cleanly against the sky.
+ */
+const HERO_IMAGES = {
+  ferro: { src: "/images/products/ferro-genesis-kids-hero.png", aspect: "710 / 715" },
+  grow: { src: "/images/products/grow-genesis-kids-hero.png", aspect: "701 / 717" },
+} as const;
+
+/**
+ * A packshot floating in the hero scene. The outer element follows the
+ * reader's scroll (sd-follow-*), the inner one bobs gently (float-drift).
+ * Width is capped by viewport height so the whole pack is visible on load.
+ */
+function FloatingProduct({
+  src,
+  aspect,
+  className,
+  followClass,
+  driftDelay,
+}: {
+  src: string;
+  /** width / height of the hero image file */
+  aspect: string;
+  className: string;
+  followClass: "sd-follow-left" | "sd-follow-right";
+  driftDelay: string;
+}) {
+  return (
+    <div className={cn("absolute", followClass, className)}>
+      <div
+        className="float-drift drop-shadow-[0_28px_34px_rgba(20,60,110,0.28)]"
+        style={{ animationDelay: driftDelay }}
+      >
+        <div className="relative w-full" style={{ aspectRatio: aspect }}>
+          <Image
+            src={src}
+            alt=""
+            fill
+            sizes="(max-width: 640px) 40vw, 30vw"
+            className="object-contain"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Full-bleed studio hero: painted sky scene with a slow vertical parallax,
+ * two packshots that float and travel down with the scroll, and a centred
+ * frosted card that fades in. The next section slides over the hero.
  */
 export function HeroSection() {
   return (
@@ -15,30 +64,9 @@ export function HeroSection() {
       aria-labelledby="hero-title"
       className="sd-section relative h-[clamp(640px,105vw,1071px)] w-full overflow-clip"
     >
-      {/* Parallax layer — oversized so the ±11% travel never exposes an edge */}
+      {/* Background parallax layer — oversized so the ±11% travel never exposes an edge */}
       <div className="sd-parallax-y absolute inset-x-0 -top-[13%] -bottom-[13%]">
         <StudioBackdrop variant="sky" />
-
-        <div className="absolute bottom-[25%] left-[3%] aspect-[701/756] w-[34%] max-w-[380px] sm:left-[6%]">
-          <Image
-            src={ferro.cutoutPath!}
-            alt=""
-            fill
-            sizes="(max-width: 768px) 34vw, 380px"
-            className="object-contain drop-shadow-[0_24px_30px_rgba(80,50,20,0.28)]"
-            loading="eager"
-          />
-        </div>
-        <div className="absolute bottom-[34%] right-[3%] aspect-[701/756] w-[32%] max-w-[360px] sm:right-[6%]">
-          <Image
-            src={grow.cutoutPath!}
-            alt=""
-            fill
-            sizes="(max-width: 768px) 32vw, 360px"
-            className="object-contain drop-shadow-[0_24px_30px_rgba(80,50,20,0.28)]"
-            loading="eager"
-          />
-        </div>
 
         {/* Floating cola-bubble accents */}
         <span className="float-drift absolute left-[38%] top-[24%] h-5 w-5 rounded-full bg-[#F5007A] shadow-[inset_-3px_-3px_6px_rgba(0,0,0,0.25)] sm:h-7 sm:w-7" />
@@ -49,6 +77,24 @@ export function HeroSection() {
         <span
           className="float-drift absolute right-[30%] top-[40%] h-3 w-3 rounded-full bg-[#00D2E8] shadow-[inset_-2px_-2px_4px_rgba(0,0,0,0.2)] sm:h-5 sm:w-5"
           style={{ animationDelay: "-4s" }}
+        />
+      </div>
+
+      {/* Floating packshots — behind the card, above the sky */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <FloatingProduct
+          src={HERO_IMAGES.ferro.src}
+          aspect={HERO_IMAGES.ferro.aspect}
+          followClass="sd-follow-left"
+          driftDelay="-1s"
+          className="left-[2%] top-[350px] w-[38vw] sm:left-[4%] sm:top-[44svh] sm:w-[min(30vw,44svh)]"
+        />
+        <FloatingProduct
+          src={HERO_IMAGES.grow.src}
+          aspect={HERO_IMAGES.grow.aspect}
+          followClass="sd-follow-right"
+          driftDelay="-3.5s"
+          className="right-[2%] top-[356px] w-[36vw] sm:right-[4%] sm:top-[30svh] sm:w-[min(28vw,42svh)]"
         />
       </div>
 

@@ -257,6 +257,44 @@ body {
   }
 }
 
+/* Hero packshots travel down with the reader over the first screen of scroll,
+   tilting slightly, so they stay in view longer than the page around them. */
+@keyframes sd-follow-left {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(4vw, 46vh, 0) rotate(-6deg);
+  }
+}
+
+@keyframes sd-follow-right {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(-4vw, 38vh, 0) rotate(7deg);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .sd-follow-left,
+  .sd-follow-right {
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px 100vh;
+  }
+
+  .sd-follow-left {
+    animation-name: sd-follow-left;
+  }
+
+  .sd-follow-right {
+    animation-name: sd-follow-right;
+  }
+}
+
 @supports (animation-timeline: view()) {
   /* Layers are oversized so the translation never exposes an edge. */
   .sd-parallax-y {
@@ -312,7 +350,9 @@ body {
   .sd-parallax-x,
   .sd-orb-in,
   .sd-tumble-in,
-  .sd-tumble-out {
+  .sd-tumble-out,
+  .sd-follow-left,
+  .sd-follow-right {
     animation: none !important;
     transform: none !important;
   }

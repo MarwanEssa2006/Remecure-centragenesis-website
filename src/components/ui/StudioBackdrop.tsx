@@ -29,7 +29,7 @@ function SkyScene() {
   return (
     <>
       {/* Mediterranean sky */}
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,#2f8fe6_0%,#5aaef0_32%,#a9d4f7_62%,#e6f1f8_82%,#f3ebe3_100%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#2f8fe6_0%,#5aaef0_32%,#a9d4f7_62%,#d4e9f8_82%,#eaf4fb_100%)]" />
       {/* Soft clouds */}
       <div className="absolute left-[46%] top-[12%] h-[9%] w-[22%] rounded-full bg-white/80 blur-[18px]" />
       <div className="absolute left-[60%] top-[30%] h-[7%] w-[16%] rounded-full bg-white/70 blur-[16px]" />
@@ -37,17 +37,9 @@ function SkyScene() {
       <div className="absolute left-[30%] top-[44%] h-[5%] w-[12%] rounded-full bg-white/60 blur-[14px]" />
       {/* Sun glow */}
       <div className="absolute -right-[10%] -top-[16%] h-[60%] w-[46%] rounded-full bg-[radial-gradient(circle,rgba(255,250,232,0.85)_0%,rgba(255,250,232,0)_68%)]" />
-      {/* Distant hills */}
-      <div className="absolute inset-x-0 top-[62%] h-[10%] bg-[radial-gradient(120%_100%_at_70%_100%,#b9cdb2_0%,#c9d9c3_45%,transparent_70%)] opacity-80" />
-      {/* Travertine arch (left) */}
-      <div className="absolute left-[3%] top-[4%] h-[78%] w-[27%] rounded-t-[999px] bg-[linear-gradient(90deg,#e9d4c3_0%,#f6e7da_45%,#d9bfa9_100%)] shadow-[inset_-18px_0_40px_rgba(150,110,80,0.25)]">
-        <div className="absolute inset-x-[20%] top-[10%] bottom-0 rounded-t-[999px] bg-[linear-gradient(180deg,#3d97e8_0%,#7dbdf2_55%,#cfe5f6_100%)]" />
-      </div>
-      {/* Stone pedestals */}
-      <div className="absolute bottom-0 left-0 h-[30%] w-[36%] bg-[linear-gradient(180deg,#f3e6da_0%,#e3cdbb_100%)] shadow-[inset_0_10px_0_rgba(255,255,255,0.55)]" />
-      <div className="absolute bottom-0 left-[30%] h-[20%] w-[40%] bg-[linear-gradient(180deg,#f7ece2_0%,#e7d3c2_100%)] shadow-[inset_0_8px_0_rgba(255,255,255,0.6)]" />
-      <div className="absolute bottom-0 right-0 h-[38%] w-[34%] bg-[linear-gradient(180deg,#efe0d2_0%,#dcc3ae_100%)] shadow-[inset_0_10px_0_rgba(255,255,255,0.5)]" />
-      <div className="absolute bottom-[38%] right-[6%] h-[3%] w-[22%] rounded-[2px] bg-[#e9d8c8]" />
+      {/* Extra low clouds so the open sky still has depth without architecture */}
+      <div className="absolute left-[4%] top-[58%] h-[8%] w-[26%] rounded-full bg-white/65 blur-[22px]" />
+      <div className="absolute right-[8%] top-[66%] h-[7%] w-[22%] rounded-full bg-white/60 blur-[20px]" />
     </>
   );
 }
